@@ -6,9 +6,14 @@ void main() {
   runApp(const QsrIndexApp());
 }
 
-class FatFoodStock {
-  final String timer;
+class FastFoodStock {
+  final String ticker;
   final String name;
+
+ const FastFoodStock({
+  required this.ticker,
+  required this.name,
+ });
 }
 
 class QsrIndexApp extends StatelessWidget {
@@ -54,7 +59,14 @@ class MyHomePage extends StatefulWidget {
   // used by the build method of the State. Fields in a Widget subclass are
   // always marked "final".
 
-  final String title;
+  final list<FastFoodStock> stocks = const [
+    FastFoodStock(ticker: 'MCD', name: "McDonalds"),
+    FastFoodStock(ticker: 'GRG.L', name: "Greggs"),
+    FastFoodStock(ticker: 'YUM', name: "Yum Brands"),
+    FastFoodStock(ticker: 'DOM', name: "Dominos"),
+    FastFoodStock(ticker: 'STAR', name: "Starbucks"),
+    
+  ]
 
   @override
   State<MyHomePage> createState() => _MyHomePageState();
